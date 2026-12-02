@@ -5,11 +5,11 @@ const DEFAULT_API_URL = "https://crowdfunding-platform-server-jade.vercel.app";
 const RAW_API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
 function resolveApiUrl() {
-  if (typeof window !== "undefined") {
-    const isHttps = window.location.protocol === "https:";
-    const isLocal = /localhost|127\.0\.0\.1/i.test(RAW_API_URL);
-    if (isHttps && isLocal) return DEFAULT_API_URL;
-  }
+  const isLocal = /localhost|127\.0\.0\.1/i.test(RAW_API_URL);
+  // Never use a localhost API URL in a production build (Vercel) or over HTTPS.
+  const isProd = process.env.NODE_ENV === "production";
+  const isHttps = typeof window !== "undefined" && window.location.protocol === "https:";
+  if (isLocal && (isProd || isHttps)) return DEFAULT_API_URL;
   return RAW_API_URL || DEFAULT_API_URL;
 }
 

@@ -4,10 +4,12 @@ import { createAuthClient } from "better-auth/react";
 
 const DEFAULT_API_URL = "https://crowdfunding-platform-server-jade.vercel.app";
 const RAW_API_URL = process.env.NEXT_PUBLIC_API_URL || "";
+const IS_LOCAL = /localhost|127\.0\.0\.1/i.test(RAW_API_URL);
+const IS_PROD = process.env.NODE_ENV === "production";
+const IS_HTTPS =
+  typeof window !== "undefined" && window.location.protocol === "https:";
 const API_BASE =
-  typeof window !== "undefined" &&
-  window.location.protocol === "https:" &&
-  /localhost|127\.0\.0\.1/i.test(RAW_API_URL)
+  IS_LOCAL && (IS_PROD || IS_HTTPS)
     ? DEFAULT_API_URL
     : RAW_API_URL || DEFAULT_API_URL;
 
