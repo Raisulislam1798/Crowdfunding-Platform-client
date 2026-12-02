@@ -1,7 +1,18 @@
+"use client";
+
 import Link from "next/link";
 import { FiLinkedin, FiFacebook, FiGithub } from "react-icons/fi";
+import { useAuth } from "@/components/providers/AuthProvider";
+
+const DASHBOARD_BY_ROLE = {
+  supporter: "/supporter/dashboard",
+  creator: "/creator/dashboard",
+  admin: "/admin/dashboard",
+};
 
 export default function PublicFooter() {
+  const { user } = useAuth();
+
   return (
     <footer className="border-t border-base-300 bg-base-100">
       <div className="container-page flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
@@ -47,12 +58,23 @@ export default function PublicFooter() {
           <Link href="/campaigns" className="hover:text-primary">
             Explore
           </Link>
-          <Link href="/login" className="hover:text-primary">
-            Login
-          </Link>
-          <Link href="/register" className="hover:text-primary">
-            Register
-          </Link>
+          {user ? (
+            <Link
+              href={DASHBOARD_BY_ROLE[user.role] || "/"}
+              className="hover:text-primary"
+            >
+              Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link href="/login" className="hover:text-primary">
+                Login
+              </Link>
+              <Link href="/register" className="hover:text-primary">
+                Register
+              </Link>
+            </>
+          )}
         </nav>
       </div>
       <div className="border-t border-base-300 py-4 text-center text-xs text-body">

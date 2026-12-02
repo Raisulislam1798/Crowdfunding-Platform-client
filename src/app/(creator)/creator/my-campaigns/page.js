@@ -65,28 +65,81 @@ export default function MyCampaignsPage() {
         <div className="card-body p-5">
           {loading ? (
             <TableSkeleton />
+          ) : campaigns.length === 0 ? (
+            <p className="text-body">No campaigns yet.</p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="table w-full">
-                <thead>
-                  <tr className="text-body">
-                    <th>Title</th>
-                    <th>Goal</th>
-                    <th>Raised</th>
-                    <th>Deadline</th>
-                    <th>Status</th>
-                    <th className="text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {campaigns.length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="text-body">
-                        No campaigns yet.
-                      </td>
+            <>
+              {/* Mobile (< md): stacked cards — every field stays visible */}
+              <div className="space-y-3 md:hidden">
+                {campaigns.map((c) => (
+                  <div
+                    key={c._id}
+                    className="min-w-0 max-w-full rounded-lg border border-base-300 bg-base-100 p-4"
+                  >
+                    <p className="break-words text-base font-semibold text-ink">
+                      {c.campaign_title}
+                    </p>
+
+                    <dl className="mt-3 space-y-2 text-sm">
+                      <div className="flex items-center justify-between gap-3">
+                        <dt className="shrink-0 text-body">Goal</dt>
+                        <dd className="min-w-0 break-words text-right font-medium text-ink">
+                          {c.funding_goal}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <dt className="shrink-0 text-body">Raised</dt>
+                        <dd className="min-w-0 break-words text-right font-medium text-ink">
+                          {c.amount_raised}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <dt className="shrink-0 text-body">Deadline</dt>
+                        <dd className="min-w-0 break-words text-right font-medium text-ink">
+                          {new Date(c.deadline).toLocaleDateString()}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <dt className="shrink-0 text-body">Status</dt>
+                        <dd className="flex shrink-0 justify-end">
+                          <StatusBadge status={c.status} />
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <div className="mt-4 flex items-center justify-between gap-2">
+                      <button
+                        className="btn btn-ghost btn-xs"
+                        onClick={() => setEditing(c)}
+                      >
+                        <FiEdit2 /> Update
+                      </button>
+                      <button
+                        className="btn btn-error btn-xs"
+                        onClick={() => setDeleting(c)}
+                      >
+                        <FiTrash2 /> Delete
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop (md+): full table with all columns */}
+              <div className="hidden overflow-x-auto md:block">
+                <table className="table w-full">
+                  <thead>
+                    <tr className="text-body">
+                      <th>Title</th>
+                      <th>Goal</th>
+                      <th>Raised</th>
+                      <th>Deadline</th>
+                      <th>Status</th>
+                      <th className="text-right">Actions</th>
                     </tr>
-                  ) : (
-                    campaigns.map((c) => (
+                  </thead>
+                  <tbody>
+                    {campaigns.map((c) => (
                       <tr key={c._id}>
                         <td className="font-medium text-ink">{c.campaign_title}</td>
                         <td>{c.funding_goal}</td>
@@ -96,7 +149,7 @@ export default function MyCampaignsPage() {
                           <StatusBadge status={c.status} />
                         </td>
                         <td>
-                          <div className="flex justify-end gap-2">
+                          <div className="flex flex-wrap justify-end gap-1 sm:gap-2">
                             <button
                               className="btn btn-ghost btn-xs"
                               onClick={() => setEditing(c)}
@@ -112,26 +165,26 @@ export default function MyCampaignsPage() {
                           </div>
                         </td>
                       </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
       </div>
 
       {editing && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="w-full max-w-lg rounded-xl bg-base-100 p-6 shadow-xl">
+          <div className="w-full max-w-lg min-w-0 rounded-xl bg-base-100 p-6 shadow-xl">
             <h3 className="text-lg font-semibold text-ink">Update Campaign</h3>
-            <form onSubmit={saveEdit} className="mt-3 space-y-3">
-              <div>
-                <label className="label-text mb-1 block text-sm font-medium text-ink">
+            <form onSubmit={saveEdit} className="mt-3 w-full max-w-full min-w-0 space-y-3">
+              <div className="w-full max-w-full min-w-0">
+                <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
                   Title
                 </label>
                 <input
-                  className="input input-bordered w-full"
+                  className="input input-bordered w-full max-w-full min-w-0"
                   value={editing.campaign_title}
                   onChange={(e) =>
                     setEditing({ ...editing, campaign_title: e.target.value })
@@ -139,12 +192,12 @@ export default function MyCampaignsPage() {
                   required
                 />
               </div>
-              <div>
-                <label className="label-text mb-1 block text-sm font-medium text-ink">
+              <div className="w-full max-w-full min-w-0">
+                <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
                   Story
                 </label>
                 <textarea
-                  className="textarea textarea-bordered w-full"
+                  className="textarea textarea-bordered w-full max-w-full min-w-0"
                   rows={5}
                   value={editing.campaign_story}
                   onChange={(e) =>
@@ -153,12 +206,12 @@ export default function MyCampaignsPage() {
                   required
                 />
               </div>
-              <div>
-                <label className="label-text mb-1 block text-sm font-medium text-ink">
+              <div className="w-full max-w-full min-w-0">
+                <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
                   Reward Info
                 </label>
                 <textarea
-                  className="textarea textarea-bordered w-full"
+                  className="textarea textarea-bordered w-full max-w-full min-w-0"
                   rows={3}
                   value={editing.reward_info || ""}
                   onChange={(e) =>
@@ -166,7 +219,7 @@ export default function MyCampaignsPage() {
                   }
                 />
               </div>
-              <div className="flex justify-end gap-2">
+              <div className="flex flex-wrap justify-end gap-1 sm:gap-2">
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
@@ -185,14 +238,14 @@ export default function MyCampaignsPage() {
 
       {deleting && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-xl bg-base-100 p-6 shadow-xl">
+          <div className="w-full max-w-md min-w-0 rounded-xl bg-base-100 p-6 shadow-xl">
             <h3 className="text-lg font-semibold text-ink">Delete Campaign</h3>
             <p className="mt-2 text-sm text-body">
               Deleting <span className="font-medium text-ink">{deleting.campaign_title}</span>{" "}
               will refund credits to all supporters who contributed (approved and pending).
               This cannot be undone.
             </p>
-            <div className="mt-4 flex justify-end gap-2">
+            <div className="mt-4 flex flex-wrap justify-end gap-1 sm:gap-2">
               <button
                 className="btn btn-ghost btn-sm"
                 onClick={() => setDeleting(null)}
@@ -200,7 +253,7 @@ export default function MyCampaignsPage() {
                 Cancel
               </button>
               <button className="btn btn-error btn-sm" onClick={confirmDelete}>
-                Delete
+                Confirm Delete
               </button>
             </div>
           </div>

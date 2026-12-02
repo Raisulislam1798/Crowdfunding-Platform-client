@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import { FiLayers, FiActivity, FiTrendingUp, FiEye } from "react-icons/fi";
 import { apiFetch } from "@/lib/api";
 import { useToast } from "@/components/providers/ToastProvider";
+import { useAuth } from "@/components/providers/AuthProvider";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { TableSkeleton } from "@/components/shared/SkeletonLoaders";
 
 export default function CreatorDashboardPage() {
   const { pushToast } = useToast();
+  const { refreshUser } = useAuth();
   const [campaigns, setCampaigns] = useState([]);
   const [pending, setPending] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,6 +37,9 @@ export default function CreatorDashboardPage() {
   const act = async (id, action) => {
     try {
       await apiFetch(`/api/contributions/${id}/${action}`, { method: "PATCH" });
+      // Approval changes the creator's raised/credit balance — sync the session
+      // user immediately so the topbar credit badge updates with no reload.
+      if (action === "approve") await refreshUser();
       pushToast(`Contribution ${action === "approve" ? "approved" : "rejected"}.`, "success");
       setViewing(null);
       load();
@@ -106,7 +111,7 @@ export default function CreatorDashboardPage() {
                           <StatusBadge status={c.status} />
                         </td>
                         <td>
-                          <div className="flex justify-end gap-2">
+                          <div className="flex flex-wrap justify-end gap-1 sm:gap-2">
                             <button
                               className="btn btn-ghost btn-xs"
                               onClick={() => setViewing(c)}
@@ -160,7 +165,7 @@ export default function CreatorDashboardPage() {
                 “{viewing.message}”
               </p>
             )}
-            <div className="mt-4 flex justify-end gap-2">
+            <div className="mt-4 flex flex-wrap justify-end gap-1 sm:gap-2">
               <button className="btn btn-ghost btn-sm" onClick={() => setViewing(null)}>
                 Close
               </button>

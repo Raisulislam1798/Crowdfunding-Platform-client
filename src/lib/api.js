@@ -1,5 +1,6 @@
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+// In production (Vercel) this is empty so requests hit the same origin /api/*.
+// For local dev, set NEXT_PUBLIC_API_URL=http://localhost:5000 in .env.local.
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
 export function getToken() {
   if (typeof window === "undefined") return null;

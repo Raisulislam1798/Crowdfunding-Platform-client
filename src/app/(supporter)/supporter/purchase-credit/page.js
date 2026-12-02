@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FiShoppingCart } from "react-icons/fi";
 import { apiFetch } from "@/lib/api";
+import { useAuth } from "@/components/providers/AuthProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 
 const PACKAGES = [
@@ -12,8 +13,11 @@ const PACKAGES = [
   { credits: 1500, amount: 110, tag: "Bulk" },
 ];
 
+const PENDING_KEY = "pending_credits";
+
 export default function PurchaseCreditPage() {
   const { pushToast } = useToast();
+  const { refreshUser } = useAuth();
   const [busy, setBusy] = useState(null);
 
   const buy = async (pkg) => {
@@ -23,15 +27,24 @@ export default function PurchaseCreditPage() {
         method: "POST",
         body: JSON.stringify({ credits: pkg.credits }),
       });
+
       if (created.simulated) {
+        // Simulated (no Stripe key): credit immediately.
         await apiFetch("/api/payments/complete", {
           method: "POST",
           body: JSON.stringify({ credits: pkg.credits }),
         });
+        await refreshUser();
         pushToast(`${pkg.credits} credits added to your account.`, "success");
       } else if (created.url) {
+        // Real Stripe Checkout: remember the package, credit on return.
+        if (typeof window !== "undefined") {
+          window.localStorage.setItem(PENDING_KEY, String(pkg.credits));
+        }
         window.location.href = created.url;
         return;
+      } else {
+        throw new Error("Could not start the purchase.");
       }
     } catch (err) {
       pushToast(err.message, "error");

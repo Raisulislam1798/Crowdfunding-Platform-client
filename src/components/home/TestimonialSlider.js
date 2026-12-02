@@ -10,28 +10,28 @@ const TESTIMONIALS = [
   {
     name: "Sadia Chowdhury",
     role: "Supporter since 2024",
-    photo: "https://i.ibb.co/2Wq7vBd/sadia-chowdhury.jpg",
+    photo: "/avatar.svg",
     quote:
       "I used to donate and never know what happened. On FundPulse I can see the exact school my credits helped light up, and the creator posts real milestone updates.",
   },
   {
     name: "Tanvir Ahmed",
     role: "Clean Technology Creator",
-    photo: "https://i.ibb.co/6rTk9Qq/tanvir-ahmed.jpg",
+    photo: "/avatar.svg",
     quote:
       "The review process is transparent and the dashboard keeps my backers informed. I launched my solar microgrid campaign and hit 74% of goal in five weeks.",
   },
   {
     name: "Mehedi Hasan",
     role: "Supporter since 2023",
-    photo: "https://i.ibb.co/4YQz7Xp/mehedi-hasan.jpg",
+    photo: "/avatar.svg",
     quote:
       "Buying credits is simple, and the withdrawal flow for creators is fair. It feels like a platform built by people who actually care about the projects.",
   },
   {
     name: "Nusrat Jahan",
     role: "Education & Literacy Creator",
-    photo: "https://i.ibb.co/7W0m1Zb/nusrat-jahan.jpg",
+    photo: "/avatar.svg",
     quote:
       "Publishing an open-source Braille kit would have been impossible without community backing. The milestone funding model kept everything on track.",
   },
@@ -68,6 +68,10 @@ export default function TestimonialSlider() {
                   <img
                     src={t.photo}
                     alt={t.name}
+                    onError={(e) => {
+                      if (!e.currentTarget.src.endsWith("/avatar.svg"))
+                        e.currentTarget.src = "/avatar.svg";
+                    }}
                     className="h-11 w-11 rounded-full object-cover"
                   />
                   <div>

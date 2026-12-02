@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: "class",
   content: [
     "./src/app/**/*.{js,jsx}",
     "./src/components/**/*.{js,jsx}",
@@ -12,9 +13,9 @@ module.exports = {
           hover: "#115E59",
         },
         accent: "#D97706",
-        canvas: "#F8FAFC",
-        ink: "#0F172A",
-        body: "#475569",
+        canvas: "var(--canvas)",
+        ink: "var(--ink)",
+        body: "var(--body)",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
@@ -42,8 +43,26 @@ module.exports = {
           error: "#E11D48",
         },
       },
+      {
+        "fundpulse-dark": {
+          primary: "#14B8A6",
+          "primary-content": "#0B1220",
+          secondary: "#F59E0B",
+          "secondary-content": "#0B1220",
+          accent: "#14B8A6",
+          neutral: "#1E293B",
+          "base-100": "#0F172A",
+          "base-200": "#111C2E",
+          "base-300": "#1E293B",
+          "base-content": "#F1F5F9",
+          info: "#14B8A6",
+          success: "#10B981",
+          warning: "#F59E0B",
+          error: "#F43F5E",
+        },
+      },
     ],
-    darkTheme: "fundpulse",
+    darkTheme: "fundpulse-dark",
     logs: false,
   },
 };

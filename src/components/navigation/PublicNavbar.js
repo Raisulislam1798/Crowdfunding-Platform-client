@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FiLogOut, FiGrid, FiGithub, FiMenu, FiX } from "react-icons/fi";
+import { FiLogOut, FiGrid, FiGithub, FiMenu, FiX, FiZap, FiSun, FiMoon } from "react-icons/fi";
 import { useAuth } from "@/components/providers/AuthProvider";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 const DASHBOARD_BY_ROLE = {
   supporter: "/supporter/dashboard",
@@ -14,6 +15,7 @@ const DASHBOARD_BY_ROLE = {
 
 export default function PublicNavbar() {
   const { user, logout } = useAuth();
+  const { theme, toggle } = useTheme();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -39,7 +41,10 @@ export default function PublicNavbar() {
               <Link href={DASHBOARD_BY_ROLE[user.role] || "/"} className="btn btn-ghost btn-sm">
                 <FiGrid className="mr-1" /> Dashboard
               </Link>
-              <span className="badge badge-secondary ml-2">{user.credits} credits</span>
+              <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-secondary/30 bg-secondary/10 px-3 py-1 text-sm font-semibold text-secondary">
+                <FiZap /> {user.credits}
+                <span className="font-normal text-body">credits</span>
+              </span>
             </>
           ) : (
             <>
@@ -54,6 +59,15 @@ export default function PublicNavbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggle}
+            className="btn btn-ghost btn-square btn-sm"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+          >
+            {theme === "dark" ? <FiSun /> : <FiMoon />}
+          </button>
           <a
             href="https://github.com/"
             target="_blank"
@@ -96,7 +110,10 @@ export default function PublicNavbar() {
                 >
                   Dashboard
                 </Link>
-                <span className="badge badge-secondary w-fit">{user.credits} credits</span>
+                <span className="inline-flex w-fit items-center gap-1 rounded-full border border-secondary/30 bg-secondary/10 px-3 py-1 text-sm font-semibold text-secondary">
+                  <FiZap /> {user.credits}
+                  <span className="font-normal text-body">credits</span>
+                </span>
                 <button
                   onClick={() => {
                     logout();

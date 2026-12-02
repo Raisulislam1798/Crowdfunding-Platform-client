@@ -91,7 +91,7 @@ export default function AdminReportsPage() {
                         </td>
                         <td>{new Date(r.createdAt).toLocaleDateString()}</td>
                         <td>
-                          <div className="flex justify-end gap-2">
+                          <div className="flex flex-wrap justify-end gap-1 sm:gap-2">
                             <button
                               className="btn btn-warning btn-xs"
                               onClick={() => suspend(r._id)}

@@ -27,6 +27,15 @@ export default function CreatorWithdrawalsPage() {
 
   const amount = credits ? Number(credits) / 20 : 0;
   const insufficient = info ? !info.canWithdraw : true;
+  const num = Number(credits);
+  const belowMin = credits !== "" && num < 200;
+  const overBalance = !!info && credits !== "" && num > info.withdrawable_credit;
+  const invalid = insufficient || belowMin || overBalance;
+  let warning = "";
+  if (insufficient) warning = "Insufficient credit";
+  else if (belowMin) warning = "Minimum withdrawal is 200 credits";
+  else if (overBalance)
+    warning = `Exceeds available ${info.withdrawable_credit} credits`;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -60,15 +69,15 @@ export default function CreatorWithdrawalsPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="card border border-base-300 bg-base-100 p-6 shadow-sm lg:col-span-1">
-          <p className="text-sm text-body">Available raised credits</p>
+          <p className="text-sm text-body">            Available credits</p>
           <p className="text-3xl font-bold text-primary">
             {info ? info.withdrawable_credit : <span className="skeleton block h-8 w-16" />}
           </p>
           <p className="text-body">
             ≈ ${info ? info.withdrawable_amount.toFixed(2) : "0.00"}
           </p>
-          {insufficient && (
-            <p className="mt-3 text-sm font-medium text-rose-600">Insufficient credit</p>
+          {warning && (
+            <p className="mt-3 text-sm font-medium text-rose-600">{warning}</p>
           )}
         </div>
 
@@ -130,10 +139,10 @@ export default function CreatorWithdrawalsPage() {
             <button
               type="submit"
               className="btn btn-primary gap-2"
-              disabled={insufficient || submitting}
+              disabled={invalid || submitting}
             >
               <FiDollarSign />
-              {insufficient ? "Insufficient credit" : submitting ? "Submitting…" : "Withdraw"}
+              {invalid ? warning : submitting ? "Submitting…" : "Withdraw"}
             </button>
           </div>
         </form>

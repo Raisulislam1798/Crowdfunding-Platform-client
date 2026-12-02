@@ -22,6 +22,10 @@ export default function CampaignCard({ campaign }) {
           <img
             src={campaign.campaign_image_url}
             alt={campaign.campaign_title}
+            onError={(e) => {
+              if (!e.currentTarget.src.endsWith("/campaign.svg"))
+                e.currentTarget.src = "/campaign.svg";
+            }}
             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         ) : (

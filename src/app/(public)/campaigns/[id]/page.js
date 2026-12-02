@@ -12,7 +12,7 @@ import StatusBadge from "@/components/shared/StatusBadge";
 export default function CampaignDetailsPage() {
   const { id } = useParams();
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const { pushToast } = useToast();
   const [campaign, setCampaign] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -53,6 +53,9 @@ export default function CampaignDetailsPage() {
           message,
         }),
       });
+      // Instantly refresh the global user context so the navbar credit badge
+      // and the "Your credits" readout update without a page reload.
+      await refreshUser();
       pushToast("Contribution submitted. It is pending creator review.", "success");
       setAmount("");
       setMessage("");

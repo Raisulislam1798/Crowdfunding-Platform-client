@@ -5,6 +5,17 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
+  --canvas: #f8fafc;
+  --ink: #0f172a;
+  --body: #475569;
+}
+
+html[data-theme="fundpulse-dark"] {
+  --background: #0b1220;
+  --foreground: #f1f5f9;
+  --canvas: #0b1220;
+  --ink: #f1f5f9;
+  --body: #cbd5e1;
 }
 
 html {
@@ -36,5 +47,63 @@ body {
   .container-page {
     padding-left: 2rem;
     padding-right: 2rem;
+  }
+}
+
+/* --- Mobile responsiveness: prevent horizontal overflow --- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.card {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.card-body {
+  min-width: 0;
+}
+
+/* Grid/flex children must be allowed to shrink so long inputs never overflow */
+.card .grid > *,
+.card .flex > * {
+  min-width: 0;
+}
+
+/* Form controls stay inside their container on every viewport */
+input,
+select,
+textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Long titles / stats must never push past the viewport */
+h1,
+h2,
+h3,
+p,
+span,
+td,
+th {
+  overflow-wrap: break-word;
+}
+
+/* Compact table cell padding on narrow screens (px-2 -> sm:px-4) */
+@media (max-width: 639px) {
+  .table th,
+  .table td {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+/* Hide hero carousel prev/next arrows on mobile (< md); swipe stays enabled */
+@media (max-width: 767px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none !important;
   }
 }

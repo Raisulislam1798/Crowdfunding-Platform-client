@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FiMail, FiLock, FiLogIn } from "react-icons/fi";
 import { FcGoogle } from "react-icons/fc";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, API_URL } from "@/lib/api";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useToast } from "@/components/providers/ToastProvider";
-import { authClient } from "@/lib/authClient";
 
 const DASH = {
   supporter: "/supporter/dashboard",
@@ -23,6 +22,17 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+    if (error) {
+      pushToast(error, "error");
+      params.delete("error");
+      const qs = params.toString();
+      window.history.replaceState({}, "", window.location.pathname + (qs ? `?${qs}` : ""));
+    }
+  }, [pushToast]);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -42,12 +52,8 @@ export default function LoginPage() {
     }
   };
 
-  const google = async () => {
-    try {
-      await authClient.signIn.social({ provider: "google", callbackURL: "/" });
-    } catch (err) {
-      pushToast(err.message || "Google sign-in failed.", "error");
-    }
+  const google = () => {
+    window.location.href = `${API_URL}/api/auth/google/start`;
   };
 
   return (

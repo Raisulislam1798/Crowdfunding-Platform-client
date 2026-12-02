@@ -83,27 +83,27 @@ export default function AddCampaignPage() {
 
       <form
         onSubmit={submit}
-        className="card border border-base-300 bg-base-100 p-6 shadow-sm"
+        className="card w-full max-w-full min-w-0 overflow-x-clip border border-base-300 bg-base-100 p-6 shadow-sm"
       >
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="md:col-span-2">
-            <label className="label-text mb-1 block text-sm font-medium text-ink">
+        <div className="grid w-full max-w-full min-w-0 gap-4 md:grid-cols-2">
+          <div className="w-full max-w-full min-w-0 md:col-span-2">
+            <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
               Campaign Title
             </label>
             <input
-              className="input input-bordered w-full"
+              className="input input-bordered w-full max-w-full min-w-0"
               value={form.campaign_title}
               onChange={set("campaign_title")}
               required
             />
           </div>
 
-          <div className="md:col-span-2">
-            <label className="label-text mb-1 block text-sm font-medium text-ink">
+          <div className="w-full max-w-full min-w-0 md:col-span-2">
+            <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
               Campaign Story
             </label>
             <textarea
-              className="textarea textarea-bordered w-full"
+              className="textarea textarea-bordered w-full max-w-full min-w-0"
               rows={6}
               value={form.campaign_story}
               onChange={set("campaign_story")}
@@ -111,80 +111,84 @@ export default function AddCampaignPage() {
             />
           </div>
 
-          <div>
-            <label className="label-text mb-1 block text-sm font-medium text-ink">
+          <div className="w-full max-w-full min-w-0">
+            <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
               Category
             </label>
-            <select
-              className="select select-bordered w-full"
-              value={form.category}
-              onChange={set("category")}
-            >
-              {CATEGORIES.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
+            <div className="relative w-full max-w-full min-w-0">
+              <select
+                className="select select-bordered w-full max-w-full min-w-0 truncate"
+                value={form.category}
+                onChange={set("category")}
+              >
+                {CATEGORIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          <div>
-            <label className="label-text mb-1 block text-sm font-medium text-ink">
+          <div className="w-full max-w-full min-w-0">
+            <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
               Funding Goal (credits)
             </label>
             <input
               type="number"
               min="1"
-              className="input input-bordered w-full"
+              className="input input-bordered w-full max-w-full min-w-0"
               value={form.funding_goal}
               onChange={set("funding_goal")}
               required
             />
           </div>
 
-          <div>
-            <label className="label-text mb-1 block text-sm font-medium text-ink">
+          <div className="w-full max-w-full min-w-0">
+            <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
               Minimum Contribution (credits)
             </label>
             <input
               type="number"
               min="1"
-              className="input input-bordered w-full"
+              className="input input-bordered w-full max-w-full min-w-0"
               value={form.minimum_Contribution}
               onChange={set("minimum_Contribution")}
               required
             />
           </div>
 
-          <div>
-            <label className="label-text mb-1 block text-sm font-medium text-ink">
+          <div className="w-full max-w-full min-w-0">
+            <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
               Deadline
             </label>
             <input
               type="date"
-              className="input input-bordered w-full"
+              className="input input-bordered w-full max-w-full min-w-0"
               value={form.deadline}
               onChange={set("deadline")}
               required
             />
           </div>
 
-          <div className="md:col-span-2">
-            <label className="label-text mb-1 block text-sm font-medium text-ink">
+          <div className="w-full max-w-full min-w-0 md:col-span-2">
+            <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
               Reward Info
             </label>
             <textarea
-              className="textarea textarea-bordered w-full"
+              className="textarea textarea-bordered w-full max-w-full min-w-0"
               rows={3}
               value={form.reward_info}
               onChange={set("reward_info")}
             />
           </div>
 
-          <div className="md:col-span-2">
-            <label className="label-text mb-1 block text-sm font-medium text-ink">
+          <div className="w-full max-w-full min-w-0 md:col-span-2">
+            <label className="label-text mb-1 block w-full max-w-full min-w-0 break-words text-sm font-medium text-ink">
               Campaign Cover Image
             </label>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <label className="btn btn-outline btn-sm cursor-pointer gap-2">
+            <div className="flex w-full max-w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
+              <label className="btn btn-outline btn-sm w-full max-w-full min-w-0 cursor-pointer gap-2 sm:w-auto">
                 <FiUpload /> Upload Image
                 <input
                   type="file"
@@ -194,7 +198,7 @@ export default function AddCampaignPage() {
                 />
               </label>
               <input
-                className="input input-bordered flex-1"
+                className="input input-bordered w-full max-w-full min-w-0 flex-1"
                 placeholder="or paste an image URL"
                 value={form.campaign_image_url}
                 onChange={set("campaign_image_url")}
@@ -204,13 +208,13 @@ export default function AddCampaignPage() {
               <img
                 src={preview}
                 alt="preview"
-                className="mt-3 h-32 w-48 rounded-lg object-cover border border-base-300"
+                className="mt-3 h-32 w-48 max-w-full rounded-lg border border-base-300 object-cover"
               />
             )}
           </div>
         </div>
 
-        <div className="mt-6 flex justify-end">
+        <div className="mt-6 flex w-full max-w-full min-w-0 justify-end">
           <button
             type="submit"
             className="btn btn-primary"

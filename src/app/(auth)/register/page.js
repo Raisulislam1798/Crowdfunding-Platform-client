@@ -5,16 +5,35 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FiUser, FiMail, FiLock, FiUpload } from "react-icons/fi";
 import { FcGoogle } from "react-icons/fc";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, API_URL } from "@/lib/api";
 import { uploadImage } from "@/lib/uploadImage";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useToast } from "@/components/providers/ToastProvider";
-import { authClient } from "@/lib/authClient";
 
 const DASH = {
   supporter: "/supporter/dashboard",
   creator: "/creator/dashboard",
 };
+
+function passwordStrength(pw) {
+  if (!pw) return { score: 0, pct: 0, label: "", color: "" };
+  let checks = 0;
+  if (pw.length >= 8) checks++;
+  if (pw.length >= 12) checks++;
+  if (/[a-z]/.test(pw)) checks++;
+  if (/[A-Z]/.test(pw)) checks++;
+  if (/\d/.test(pw)) checks++;
+  if (/[^A-Za-z0-9]/.test(pw)) checks++;
+  if (pw.length < 8) checks = Math.min(checks, 2);
+  const score = checks >= 6 ? 4 : checks >= 4 ? 3 : checks >= 2 ? 2 : 1;
+  const map = {
+    1: { pct: 25, label: "Weak", color: "bg-rose-500" },
+    2: { pct: 50, label: "Fair", color: "bg-amber-500" },
+    3: { pct: 75, label: "Good", color: "bg-lime-500" },
+    4: { pct: 100, label: "Strong", color: "bg-emerald-500" },
+  };
+  return { score, ...map[score] };
+}
 
 export default function RegisterPage() {
   const { setSession } = useAuth();
@@ -33,6 +52,8 @@ export default function RegisterPage() {
   const [uploading, setUploading] = useState(false);
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const strength = passwordStrength(form.password);
 
   const onFile = (e) => {
     const f = e.target.files?.[0];
@@ -72,12 +93,8 @@ export default function RegisterPage() {
     }
   };
 
-  const google = async () => {
-    try {
-      await authClient.signIn.social({ provider: "google", callbackURL: "/" });
-    } catch (err) {
-      pushToast(err.message || "Google sign-in failed.", "error");
-    }
+  const google = () => {
+    window.location.href = `${API_URL}/api/auth/google/start`;
   };
 
   return (
@@ -131,6 +148,20 @@ export default function RegisterPage() {
               required
             />
           </div>
+          {form.password && (
+            <div className="mt-2 w-full max-w-full min-w-0">
+              <div className="h-2 w-full max-w-full overflow-hidden rounded-full bg-base-200">
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${strength.color}`}
+                  style={{ width: `${strength.pct}%` }}
+                />
+              </div>
+              <p className="mt-1 text-right text-xs text-body">
+                Strength:{" "}
+                <span className="font-medium text-ink">{strength.label}</span>
+              </p>
+            </div>
+          )}
         </div>
 
         <div>
@@ -161,8 +192,8 @@ export default function RegisterPage() {
         <div>
           <label className="label-text mb-1 block text-sm font-medium text-ink">Role</label>
           <select className="select select-bordered w-full" value={form.role} onChange={set("role")}>
-            <option value="supporter">Supporter (50 credits)</option>
-            <option value="creator">Creator (20 credits)</option>
+            <option value="supporter">Supporter (20 credits)</option>
+            <option value="creator">Creator (50 credits)</option>
           </select>
         </div>
 
