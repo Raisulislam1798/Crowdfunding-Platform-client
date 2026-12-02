@@ -1,6 +1,8 @@
 // In production (Vercel) this is empty so requests hit the same origin /api/*.
 // For local dev, set NEXT_PUBLIC_API_URL=http://localhost:5000 in .env.local.
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
+// Fallback to the deployed API so the client works even if the env var is unset.
+const DEFAULT_API_URL = "https://crowdfunding-platform-server-jade.vercel.app";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL;
 
 export function getToken() {
   if (typeof window === "undefined") return null;
