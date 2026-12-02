@@ -2,13 +2,18 @@
 
 import { createAuthClient } from "better-auth/react";
 
+const DEFAULT_API_URL = "https://crowdfunding-platform-server-jade.vercel.app";
+const RAW_API_URL = process.env.NEXT_PUBLIC_API_URL || "";
+const API_BASE =
+  typeof window !== "undefined" &&
+  window.location.protocol === "https:" &&
+  /localhost|127\.0\.0\.1/i.test(RAW_API_URL)
+    ? DEFAULT_API_URL
+    : RAW_API_URL || DEFAULT_API_URL;
+
 export const authClient = createAuthClient({
   // Better Auth is mounted on the Express API server under /api/auth/better/*.
-  // Pointing the client at the Next.js origin (3000) with the default basePath
-  // caused the /api/auth/sign-in/social 404s.
-  baseURL:
-    process.env.NEXT_PUBLIC_API_URL ||
-    "https://crowdfunding-platform-server-jade.vercel.app",
+  baseURL: API_BASE,
   basePath: "/api/auth/better",
 });
 
